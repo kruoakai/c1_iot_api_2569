@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:7000
+
+###
+GET {{baseUrl}}/list/3
+###
+GET {{baseUrl}}/list
+###
+GET {{baseUrl}}/login
+?username=admin&password=123456
+
+### {{baseUrl}}/login?username=admin&password=123456
+# @name login
+GET {{baseUrl}}/login?username=admin&password=admin1234
+###
+GET {{baseUrl}}/login?username=eval01&password=eval1234
+### 
+
+GET {{baseUrl}}/login?username=emp001&password=emp1234
+
+###
+GET {{baseUrl}}/profile
+# Authorization: Bearer {{login.response.body.token}}
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJldmFsMDEiLCJpYXQiOjE3ODYzMzA0NTQsImV4cCI6MTc4NjMzNDA1NH0.HxpuQ1LINhPx8PPgFy2XQ9N3GtFUn4_qeUDsnpvxZeg
